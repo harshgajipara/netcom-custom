@@ -1,0 +1,10 @@
+<?php
+/**
+ * Example theme template (theme/front-page.php).
+ * All markup now comes from the plugin shortcode.
+ */
+get_header(); ?>
+
+<?php echo do_shortcode( '[netcom_active_projects]' ); ?>
+
+<?php get_footer(); ?>
