@@ -24,6 +24,7 @@ define( 'NC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 require_once NC_PLUGIN_DIR . 'includes/class-nc-post-type.php';
 require_once NC_PLUGIN_DIR . 'includes/class-nc-meta-boxes.php';
 require_once NC_PLUGIN_DIR . 'includes/class-nc-repository.php';
+require_once NC_PLUGIN_DIR . 'includes/class-nc-ajax.php';
 
 /**
  * Boot the plugin.
@@ -34,6 +35,7 @@ function nc_boot(): void {
 	NC_Post_Type::init();
 	NC_Meta_Boxes::init();
 	NC_Repository::init();
+	NC_Ajax::init();
 }
 add_action( 'plugins_loaded', 'nc_boot' );
 
