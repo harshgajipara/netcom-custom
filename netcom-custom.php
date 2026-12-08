@@ -21,3 +21,32 @@ define( 'NC_PLUGIN_FILE', __FILE__ );
 define( 'NC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
+require_once NC_PLUGIN_DIR . 'includes/class-nc-post-type.php';
+
+
+/**
+ * Boot the plugin.
+ */
+function nc_boot(): void {
+	load_plugin_textdomain( 'netcom-custom', false, dirname( plugin_basename( NC_PLUGIN_FILE ) ) . '/languages' );
+
+	NC_Post_Type::init();
+}
+add_action( 'plugins_loaded', 'nc_boot' );
+
+/**
+ * Activation: register the CPT first so its rewrite rules are flushed.
+ */
+function nc_activate(): void {
+	NC_Post_Type::register();
+	flush_rewrite_rules();
+}
+register_activation_hook( NC_PLUGIN_FILE, 'nc_activate' );
+
+/**
+ * Deactivation: clean up rewrite rules.
+ */
+function nc_deactivate(): void {
+	flush_rewrite_rules();
+}
+register_deactivation_hook( NC_PLUGIN_FILE, 'nc_deactivate' );
