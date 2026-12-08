@@ -1,0 +1,42 @@
+.nc-projects__button {
+	cursor: pointer;
+	padding: 0.6em 1.2em;
+}
+.nc-projects__button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+.nc-projects__status {
+	margin: 1em 0;
+}
+.nc-projects__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 1.5rem;
+}
+.nc-project-card {
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 1rem;
+}
+.nc-project-card img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin-bottom: 0.75rem;
+}
+.nc-project-card__title {
+	margin: 0 0 0.5rem;
+}
+.nc-project-card__status {
+	display: inline-block;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	background: #e6f4ea;
+	color: #137333;
+	font-size: 0.8em;
+}
+.nc-project-card__meta {
+	margin: 0.4rem 0 0;
+	font-size: 0.9em;
+}
