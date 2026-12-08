@@ -22,7 +22,7 @@ define( 'NC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once NC_PLUGIN_DIR . 'includes/class-nc-post-type.php';
-
+require_once NC_PLUGIN_DIR . 'includes/class-nc-meta-boxes.php';
 
 /**
  * Boot the plugin.
@@ -31,6 +31,7 @@ function nc_boot(): void {
 	load_plugin_textdomain( 'netcom-custom', false, dirname( plugin_basename( NC_PLUGIN_FILE ) ) . '/languages' );
 
 	NC_Post_Type::init();
+	NC_Meta_Boxes::init();
 }
 add_action( 'plugins_loaded', 'nc_boot' );
 
